@@ -1,0 +1,24 @@
+{
+  "raw_count": 1620,
+  "html_fixed": 31,
+  "ad_filtered": 24,
+  "empty_filtered": 24,
+  "dup_filtered": 189,
+  "invalid_rating_filtered": 16,
+  "clean_count": 1367,
+  "clause_count": 2836,
+  "aspect_coverage": {
+    "其他": 750,
+    "外观": 246,
+    "售后": 242,
+    "系统": 237,
+    "屏幕": 223,
+    "性能": 219,
+    "续航": 216,
+    "拍照": 211,
+    "物流": 203,
+    "价格": 156,
+    "散热": 133
+  },
+  "retention_rate": 0.8438
+}

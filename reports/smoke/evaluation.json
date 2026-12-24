@@ -1,0 +1,368 @@
+{
+  "config": {
+    "seed": 20261012,
+    "n_reviews": 1000,
+    "noise_rate": 0.08,
+    "topics": 8,
+    "lda_iters": 10,
+    "lda_docs": 500,
+    "alpha": 0.1,
+    "beta": 0.01,
+    "epochs": 3,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "d_model": 64,
+    "heads": 4,
+    "layers": 2,
+    "max_len": 48,
+    "test_size": 0.2,
+    "train_clauses": 1200,
+    "top_pain": 5,
+    "input_csv": null,
+    "output_dir": "data\\smoke",
+    "report_dir": "reports\\smoke"
+  },
+  "source": "synthetic:seed=20261012,n=1000,noise=0.08",
+  "reproducibility": {
+    "raw_csv_sha256": "0d23bc6c0fcd6e485215b6278096071c933b69c719698fb4eb4dcba2a957d817",
+    "clean_csv_sha256": "1ecf292b97c8a5e80cfa00145cc9712d046ba9aa7f4d1d9f0b7cdd1687b3c088"
+  },
+  "data_quality": {
+    "raw_count": 1080,
+    "html_fixed": 20,
+    "ad_filtered": 16,
+    "empty_filtered": 16,
+    "dup_filtered": 105,
+    "invalid_rating_filtered": 5,
+    "clean_count": 938,
+    "clause_count": 1925,
+    "aspect_coverage": {
+      "其他": 518,
+      "系统": 170,
+      "售后": 155,
+      "外观": 153,
+      "拍照": 152,
+      "屏幕": 149,
+      "续航": 144,
+      "性能": 143,
+      "物流": 137,
+      "价格": 114,
+      "散热": 90
+    },
+    "retention_rate": 0.8685
+  },
+  "lda": {
+    "uci_coherence": -5.887386,
+    "topics": [
+      {
+        "topic_id": 0,
+        "aspect": "通用讨论",
+        "match_score": 0.0,
+        "top_words": [
+          "说",
+          "手",
+          "实",
+          "自",
+          "第",
+          "后",
+          "到",
+          "来",
+          "能",
+          "推"
+        ]
+      },
+      {
+        "topic_id": 1,
+        "aspect": "通用讨论",
+        "match_score": 0.0,
+        "top_words": [
+          "控",
+          "自",
+          "配",
+          "使",
+          "货",
+          "不过",
+          "好",
+          "实",
+          "使用",
+          "制"
+        ]
+      },
+      {
+        "topic_id": 2,
+        "aspect": "外观",
+        "match_score": 2,
+        "top_words": [
+          "说",
+          "般",
+          "色",
+          "手",
+          "好",
+          "刚",
+          "电",
+          "机",
+          "配",
+          "机身"
+        ]
+      },
+      {
+        "topic_id": 3,
+        "aspect": "通用讨论",
+        "match_score": 0.0,
+        "top_words": [
+          "说实",
+          "说",
+          "话",
+          "实话",
+          "实",
+          "客",
+          "观讲",
+          "热",
+          "客观",
+          "讲"
+        ]
+      },
+      {
+        "topic_id": 4,
+        "aspect": "通用讨论",
+        "match_score": 0.0,
+        "top_words": [
+          "价",
+          "来",
+          "周",
+          "两",
+          "评",
+          "两周",
+          "用了",
+          "评价",
+          "了两",
+          "周来"
+        ]
+      },
+      {
+        "topic_id": 5,
+        "aspect": "通用讨论",
+        "match_score": 0.0,
+        "top_words": [
+          "度",
+          "时",
+          "客",
+          "客观",
+          "而",
+          "讲",
+          "且",
+          "而且",
+          "天",
+          "游"
+        ]
+      },
+      {
+        "topic_id": 6,
+        "aspect": "通用讨论",
+        "match_score": 0.0,
+        "top_words": [
+          "说",
+          "清",
+          "价",
+          "稳",
+          "外",
+          "速",
+          "话",
+          "说实",
+          "实话",
+          "另"
+        ]
+      },
+      {
+        "topic_id": 7,
+        "aspect": "通用讨论",
+        "match_score": 0.0,
+        "top_words": [
+          "说",
+          "高",
+          "手",
+          "刚",
+          "感",
+          "到手",
+          "说说",
+          "就说",
+          "到",
+          "受"
+        ]
+      }
+    ]
+  },
+  "models": {
+    "bert_style_transformer": {
+      "n": 377,
+      "accuracy": 0.8753,
+      "macro_f1": 0.8639,
+      "per_class": {
+        "negative": {
+          "precision": 0.7912,
+          "recall": 0.8372,
+          "f1": 0.8136,
+          "support": 86
+        },
+        "neutral": {
+          "precision": 0.9028,
+          "recall": 0.8553,
+          "f1": 0.8784,
+          "support": 76
+        },
+        "positive": {
+          "precision": 0.9019,
+          "recall": 0.8977,
+          "f1": 0.8998,
+          "support": 215
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 72,
+          "neutral": 1,
+          "positive": 13
+        },
+        "neutral": {
+          "negative": 3,
+          "neutral": 65,
+          "positive": 8
+        },
+        "positive": {
+          "negative": 16,
+          "neutral": 6,
+          "positive": 193
+        }
+      },
+      "pred_distribution": {
+        "positive": 214,
+        "negative": 91,
+        "neutral": 72
+      }
+    },
+    "tfidf_logreg_baseline": {
+      "n": 377,
+      "accuracy": 0.5703,
+      "macro_f1": 0.2421,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 86
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 76
+        },
+        "positive": {
+          "precision": 0.5703,
+          "recall": 1.0,
+          "f1": 0.7264,
+          "support": 215
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 86
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 76
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 215
+        }
+      },
+      "pred_distribution": {
+        "positive": 377
+      }
+    },
+    "majority_baseline": {
+      "n": 377,
+      "accuracy": 0.5703,
+      "macro_f1": 0.2421,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 86
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 76
+        },
+        "positive": {
+          "precision": 0.5703,
+          "recall": 1.0,
+          "f1": 0.7264,
+          "support": 215
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 86
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 76
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 215
+        }
+      },
+      "pred_distribution": {
+        "positive": 377
+      }
+    },
+    "bert_loss_history": [
+      1.003616,
+      0.932011,
+      0.509106
+    ]
+  },
+  "conservation": {
+    "clause_total": 1925,
+    "aggregated_total": 1925,
+    "consistent": true
+  },
+  "timings_sec": {
+    "generate_sec": 0.122,
+    "clean_sec": 0.084,
+    "lda_sec": 15.769,
+    "bert_train_sec": 48.512,
+    "bert_infer_sec": 0.922,
+    "baseline_sec": 0.438,
+    "aggregate_sec": 4.714,
+    "total_sec": 70.581
+  },
+  "peak_memory_mb": 239.12,
+  "aspects": [
+    "屏幕",
+    "续航",
+    "拍照",
+    "性能",
+    "系统",
+    "散热",
+    "外观",
+    "价格",
+    "物流",
+    "售后"
+  ]
+}

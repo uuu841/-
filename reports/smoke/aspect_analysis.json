@@ -1,0 +1,287 @@
+{
+  "by_topic": {
+    "6": {
+      "topic_id": 6,
+      "aspect": "通用讨论",
+      "top_words": [
+        "说",
+        "清",
+        "价",
+        "稳",
+        "外",
+        "速",
+        "话",
+        "说实",
+        "实话",
+        "另"
+      ],
+      "total": 144,
+      "counts": {
+        "negative": 33,
+        "neutral": 23,
+        "positive": 88
+      },
+      "ratios": {
+        "negative": 0.2292,
+        "neutral": 0.1597,
+        "positive": 0.6111
+      }
+    },
+    "3": {
+      "topic_id": 3,
+      "aspect": "通用讨论",
+      "top_words": [
+        "说实",
+        "说",
+        "话",
+        "实话",
+        "实",
+        "客",
+        "观讲",
+        "热",
+        "客观",
+        "讲"
+      ],
+      "total": 332,
+      "counts": {
+        "negative": 85,
+        "neutral": 86,
+        "positive": 161
+      },
+      "ratios": {
+        "negative": 0.256,
+        "neutral": 0.259,
+        "positive": 0.4849
+      }
+    },
+    "2": {
+      "topic_id": 2,
+      "aspect": "外观",
+      "top_words": [
+        "说",
+        "般",
+        "色",
+        "手",
+        "好",
+        "刚",
+        "电",
+        "机",
+        "配",
+        "机身"
+      ],
+      "total": 104,
+      "counts": {
+        "negative": 30,
+        "neutral": 15,
+        "positive": 59
+      },
+      "ratios": {
+        "negative": 0.2885,
+        "neutral": 0.1442,
+        "positive": 0.5673
+      }
+    },
+    "5": {
+      "topic_id": 5,
+      "aspect": "通用讨论",
+      "top_words": [
+        "度",
+        "时",
+        "客",
+        "客观",
+        "而",
+        "讲",
+        "且",
+        "而且",
+        "天",
+        "游"
+      ],
+      "total": 238,
+      "counts": {
+        "negative": 60,
+        "neutral": 42,
+        "positive": 136
+      },
+      "ratios": {
+        "negative": 0.2521,
+        "neutral": 0.1765,
+        "positive": 0.5714
+      }
+    },
+    "7": {
+      "topic_id": 7,
+      "aspect": "通用讨论",
+      "top_words": [
+        "说",
+        "高",
+        "手",
+        "刚",
+        "感",
+        "到手",
+        "说说",
+        "就说",
+        "到",
+        "受"
+      ],
+      "total": 524,
+      "counts": {
+        "negative": 120,
+        "neutral": 117,
+        "positive": 287
+      },
+      "ratios": {
+        "negative": 0.229,
+        "neutral": 0.2233,
+        "positive": 0.5477
+      }
+    },
+    "4": {
+      "topic_id": 4,
+      "aspect": "通用讨论",
+      "top_words": [
+        "价",
+        "来",
+        "周",
+        "两",
+        "评",
+        "两周",
+        "用了",
+        "评价",
+        "了两",
+        "周来"
+      ],
+      "total": 333,
+      "counts": {
+        "negative": 70,
+        "neutral": 59,
+        "positive": 204
+      },
+      "ratios": {
+        "negative": 0.2102,
+        "neutral": 0.1772,
+        "positive": 0.6126
+      }
+    },
+    "1": {
+      "topic_id": 1,
+      "aspect": "通用讨论",
+      "top_words": [
+        "控",
+        "自",
+        "配",
+        "使",
+        "货",
+        "不过",
+        "好",
+        "实",
+        "使用",
+        "制"
+      ],
+      "total": 169,
+      "counts": {
+        "negative": 33,
+        "neutral": 27,
+        "positive": 109
+      },
+      "ratios": {
+        "negative": 0.1953,
+        "neutral": 0.1598,
+        "positive": 0.645
+      }
+    },
+    "0": {
+      "topic_id": 0,
+      "aspect": "通用讨论",
+      "top_words": [
+        "说",
+        "手",
+        "实",
+        "自",
+        "第",
+        "后",
+        "到",
+        "来",
+        "能",
+        "推"
+      ],
+      "total": 81,
+      "counts": {
+        "negative": 27,
+        "neutral": 4,
+        "positive": 50
+      },
+      "ratios": {
+        "negative": 0.3333,
+        "neutral": 0.0494,
+        "positive": 0.6173
+      }
+    }
+  },
+  "recommendations": [
+    {
+      "rank": 1,
+      "aspect": "散热",
+      "mentions": 90,
+      "negative_ratio": 0.3444,
+      "pain_score": 1.5535,
+      "top_negative_phrases": [
+        "加载慢还发热",
+        "而且夏天握持明显发热",
+        "刚到手就说说摄像头区域积热严重"
+      ],
+      "advice": "建议补充长时间负载温升曲线，明确高温场景边界。"
+    },
+    {
+      "rank": 2,
+      "aspect": "价格",
+      "mentions": 114,
+      "negative_ratio": 0.3158,
+      "pain_score": 1.4984,
+      "top_negative_phrases": [
+        "价格偏贵不值这个价",
+        "优惠力度太小",
+        "同配置别家更便宜"
+      ],
+      "advice": "性价比认知良好，可继续保持配置与价格带定位。"
+    },
+    {
+      "rank": 3,
+      "aspect": "系统",
+      "mentions": 170,
+      "negative_ratio": 0.2882,
+      "pain_score": 1.4818,
+      "top_negative_phrases": [
+        "信号稳定不掉线",
+        "自用感受更新后反而变卡",
+        "刚到手就说说信号稳定不掉线"
+      ],
+      "advice": "系统体验口碑良好，可强化简洁与隐私卖点。"
+    },
+    {
+      "rank": 4,
+      "aspect": "其他",
+      "mentions": 518,
+      "negative_ratio": 0.2239,
+      "pain_score": 1.3998,
+      "top_negative_phrases": [
+        "凑合能用吧",
+        "总的来说一般般",
+        "接缝有毛刺"
+      ],
+      "advice": "建议进一步收集该维度评论并人工抽检。"
+    },
+    {
+      "rank": 5,
+      "aspect": "外观",
+      "mentions": 153,
+      "negative_ratio": 0.268,
+      "pain_score": 1.3499,
+      "top_negative_phrases": [
+        "后盖不沾指纹",
+        "配色显廉价",
+        "后盖塑料感强"
+      ],
+      "advice": "外观与握持体验受认可，可延续设计语言。"
+    }
+  ]
+}

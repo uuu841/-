@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-and-reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Unit, integration, exception and regression tests
+        run: python -m pytest -q
+        env:
+          PYTHONPATH: src
+      - name: Offline reproducible smoke run
+        run: python -m jd_aspect_sentiment run --seed 20261012 --n-reviews 1500 --lda-iters 10 --lda-docs 600 --epochs 4 --train-clauses 1500 --output-dir data/ci --report-dir reports/ci
+        env:
+          PYTHONPATH: src
+      - name: Check conservation and quality thresholds
+        run: |
+          python -c "
+          import json
+          d = json.load(open('reports/ci/evaluation.json', encoding='utf-8'))
+          assert d['conservation']['consistent'], 'distribution not conserved'
+          assert d['lda']['uci_coherence'] > 0, 'LDA coherence too low'
+          assert d['models']['bert_style_transformer']['macro_f1'] > d['models']['majority_baseline']['macro_f1'], 'model not better than majority'
+          print('CI evidence OK:', d['lda']['uci_coherence'], d['models']['bert_style_transformer']['macro_f1'])
+          "
+      - name: Upload CI reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-reports
+          path: reports/ci/

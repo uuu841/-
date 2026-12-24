@@ -1,0 +1,287 @@
+{
+  "by_topic": {
+    "7": {
+      "topic_id": 7,
+      "aspect": "物流",
+      "top_words": [
+        "散热",
+        "配送",
+        "优惠",
+        "快递",
+        "待机",
+        "度好",
+        "态度",
+        "镜头",
+        "热采",
+        "惠入"
+      ],
+      "total": 460,
+      "counts": {
+        "negative": 85,
+        "neutral": 86,
+        "positive": 289
+      },
+      "ratios": {
+        "negative": 0.1848,
+        "neutral": 0.187,
+        "positive": 0.6283
+      }
+    },
+    "3": {
+      "topic_id": 3,
+      "aspect": "售后",
+      "top_words": [
+        "退换",
+        "换货",
+        "到货",
+        "充电",
+        "程顺",
+        "顺畅",
+        "流程",
+        "货流",
+        "二天",
+        "第二"
+      ],
+      "total": 262,
+      "counts": {
+        "negative": 38,
+        "neutral": 38,
+        "positive": 186
+      },
+      "ratios": {
+        "negative": 0.145,
+        "neutral": 0.145,
+        "positive": 0.7099
+      }
+    },
+    "0": {
+      "topic_id": 0,
+      "aspect": "外观",
+      "top_words": [
+        "配色",
+        "游戏",
+        "售后",
+        "值",
+        "更新",
+        "手感",
+        "温控",
+        "比高",
+        "价比",
+        "性价"
+      ],
+      "total": 271,
+      "counts": {
+        "negative": 37,
+        "neutral": 58,
+        "positive": 176
+      },
+      "ratios": {
+        "negative": 0.1365,
+        "neutral": 0.214,
+        "positive": 0.6494
+      }
+    },
+    "4": {
+      "topic_id": 4,
+      "aspect": "拍照",
+      "top_words": [
+        "发货",
+        "游戏",
+        "速度",
+        "夜景",
+        "度快",
+        "温度",
+        "拍照",
+        "包装",
+        "控制",
+        "电池"
+      ],
+      "total": 361,
+      "counts": {
+        "negative": 65,
+        "neutral": 32,
+        "positive": 264
+      },
+      "ratios": {
+        "negative": 0.1801,
+        "neutral": 0.0886,
+        "positive": 0.7313
+      }
+    },
+    "1": {
+      "topic_id": 1,
+      "aspect": "性能",
+      "top_words": [
+        "客服",
+        "稳定",
+        "镜头",
+        "降价",
+        "流畅",
+        "定掉",
+        "游戏",
+        "边框",
+        "帧率",
+        "权限"
+      ],
+      "total": 261,
+      "counts": {
+        "negative": 81,
+        "neutral": 52,
+        "positive": 128
+      },
+      "ratios": {
+        "negative": 0.3103,
+        "neutral": 0.1992,
+        "positive": 0.4904
+      }
+    },
+    "5": {
+      "topic_id": 5,
+      "aspect": "屏幕",
+      "top_words": [
+        "系统",
+        "屏幕",
+        "变焦",
+        "画质",
+        "保修",
+        "观感",
+        "快充",
+        "发热",
+        "而且",
+        "降价"
+      ],
+      "total": 406,
+      "counts": {
+        "negative": 97,
+        "neutral": 57,
+        "positive": 252
+      },
+      "ratios": {
+        "negative": 0.2389,
+        "neutral": 0.1404,
+        "positive": 0.6207
+      }
+    },
+    "6": {
+      "topic_id": 6,
+      "aspect": "屏幕",
+      "top_words": [
+        "售后",
+        "更新",
+        "握持",
+        "支持",
+        "色彩",
+        "快充",
+        "处理",
+        "痛快",
+        "理痛",
+        "后处"
+      ],
+      "total": 423,
+      "counts": {
+        "negative": 68,
+        "neutral": 92,
+        "positive": 263
+      },
+      "ratios": {
+        "negative": 0.1608,
+        "neutral": 0.2175,
+        "positive": 0.6217
+      }
+    },
+    "2": {
+      "topic_id": 2,
+      "aspect": "续航",
+      "top_words": [
+        "机身",
+        "后盖",
+        "保修",
+        "续航",
+        "内存",
+        "掉电",
+        "电池",
+        "一天",
+        "00",
+        "指纹"
+      ],
+      "total": 392,
+      "counts": {
+        "negative": 100,
+        "neutral": 103,
+        "positive": 189
+      },
+      "ratios": {
+        "negative": 0.2551,
+        "neutral": 0.2628,
+        "positive": 0.4821
+      }
+    }
+  },
+  "recommendations": [
+    {
+      "rank": 1,
+      "aspect": "价格",
+      "mentions": 156,
+      "negative_ratio": 0.3333,
+      "pain_score": 1.6852,
+      "top_negative_phrases": [
+        "优惠力度太小",
+        "同配置别家更便宜",
+        "降价太快背刺老用户"
+      ],
+      "advice": "性价比认知良好，可继续保持配置与价格带定位。"
+    },
+    {
+      "rank": 2,
+      "aspect": "散热",
+      "mentions": 133,
+      "negative_ratio": 0.3308,
+      "pain_score": 1.6202,
+      "top_negative_phrases": [
+        "加载慢还发热",
+        "而且夏天握持明显发热",
+        "自用感受夏天握持明显发热"
+      ],
+      "advice": "散热表现达标，可保留现有堆叠与温控方案。"
+    },
+    {
+      "rank": 3,
+      "aspect": "系统",
+      "mentions": 237,
+      "negative_ratio": 0.27,
+      "pain_score": 1.4775,
+      "top_negative_phrases": [
+        "物流信息不更新",
+        "自用感受更新后反而变卡",
+        "系统广告太多了"
+      ],
+      "advice": "系统体验口碑良好，可强化简洁与隐私卖点。"
+    },
+    {
+      "rank": 4,
+      "aspect": "售后",
+      "mentions": 242,
+      "negative_ratio": 0.2603,
+      "pain_score": 1.4298,
+      "top_negative_phrases": [
+        "售后推诿拖延",
+        "客服踢皮球不解决",
+        "维修周期长"
+      ],
+      "advice": "售后服务口碑较好，可沉淀为标准服务案例。"
+    },
+    {
+      "rank": 5,
+      "aspect": "拍照",
+      "mentions": 211,
+      "negative_ratio": 0.2512,
+      "pain_score": 1.3456,
+      "top_negative_phrases": [
+        "拍照发灰不够通透",
+        "用了两周来评价变焦后画质糊",
+        "镜头凸起太明显放不平"
+      ],
+      "advice": "影像表现获认可，可继续强化夜景与人像算法优势。"
+    }
+  ]
+}
