@@ -1,7 +1,7 @@
 # 会话交接文档（HANDOFF）
 
 > 用途：用户在任意新会话中粘贴本文件，即可无上下文损失地继续推进项目。
-> 最后更新：2026-12-24 ｜ 工作区：`D:/shixun`
+> 最后更新：2026-12-25 ｜ 工作区：`D:/shixun` ｜ 远程仓库：`https://github.com/uuu841/-`（公开）
 
 ## 1. 项目与约束
 
@@ -10,7 +10,7 @@
 - 已确认的四项决策：
   1. 选题：按上述题目，数据用固定种子合成脱敏京东手机评论，不爬取；
   2. 技术栈：轻量 Python + 离线数据（numpy + pytest，无第三方大数据组件）；
-  3. GitHub：先本地完整交付，网络恢复后推送（github.com 当前 502 / Empty reply，gh 未安装，仓库地址仅给到 https://github.com/）；
+  3. GitHub：已推送到 `https://github.com/uuu841/-`（公开）。因代理拦截 github.com 的 Git smart HTTP，改用 `scripts/push_via_api.py` 经 GitHub REST API 推送；PR #1 已合并，3 次 Actions 全部 success；
   4. 人机分工：AI 出 2–3 个候选关键改动补丁，学生本人选择、亲手落盘、测试并写解释。
 
 ## 2. 当前完成状态
@@ -23,7 +23,7 @@
 | M4 数据层与 LDA | 完成 | `src/jd_aspect_sentiment/data/`、`models/lda.py` |
 | M5 BERT 式分类器 | 主体完成 | `src/jd_aspect_sentiment/models/bert_encoder.py`、`models/baseline.py` |
 | M6 CLI 与交付 | 完成 | `src/jd_aspect_sentiment/__main__.py`、`README.md`、`requirements.txt` |
-| M7 测试/CI/证据 | 本地完成 | `tests/`、`evidence/`、`scripts/`、` .github/workflows/ci.yml` |
+| M7 测试/CI/证据 | 完成 | `tests/`、`evidence/`、`scripts/`、`.github/workflows/ci.yml`、`evidence/PR与CI真实证据看板.png` |
 | M8 报告 | 初稿完成 | `reports/实训报告初稿.md`（5051 汉字，小结 1754 汉字） |
 
 ### 实测结果（默认配置，seed=20261012）
@@ -37,16 +37,17 @@
 ### Git 提交历史
 
 ```
-fe139f4 M4-M7: 合成数据、LDA、BERT式编码器、测试、CI与过程证据
-0b662b6 M2-M3: 总体设计文档与详细设计文档
-ba3e99a M1: 立项、需求定义、AI协作方案对比与决策记录#1
+本地最新 6 次提交：b6fa208（证据文档与 API 推送工具）← 49fc3ff ← d38a3c7 ← fe139f4 ← 0b662b6 ← ba3e99a
+GitHub main 通过 REST API 还原了完整 5 次提交，并合并 PR #1（merge commit c635d74）；
+GitHub 侧提交 SHA 与本地不同（API 重建对象），但提交信息、时间、文件树完全一致。
+PR: https://github.com/uuu841/-/pull/1 ｜ Actions: https://github.com/uuu841/-/actions/runs/51727987599
 ```
 
 ## 3. 待办事项（按优先级）
 
 1. **学生本人落盘 1 项关键改动**：从 `evidence/candidate_patches/`（P1/P2/P3）选一项亲手修改、跑 `pytest` 与对比实验、填写本人解释并单独提交；提供 `git diff` 与测试输出作为 E5。
-2. **网络恢复后推送 GitHub**：需用户提供完整仓库 URL 与访问凭据；执行 `bash scripts/push_to_github.sh <repo_url> main`；创建 PR 并等待 Actions 跑通，截取真实 PR CI 截图（E6）。
-3. **真实界面截图**：AI 交互界面截图、里程碑树截图、测试输出截图、PR CI 截图；不伪造。
+2. **GitHub 推送与 PR CI**：已完成，无需再推；如需网页原图，打开 `https://github.com/uuu841/-/pull/1` 与 Actions 页面截屏（已有 API 数据看板 `evidence/PR与CI真实证据看板.png`）。完成后撤销临时 PAT。
+3. **真实界面截图**：AI 交互界面截图、里程碑树/测试输出/PR CI 网页原图；不伪造。
 4. **按模板生成终稿 .docx**：将 `reports/实训报告初稿.md` 套入 `C:\Users\李宇\Downloads\实训报告模板.doc`（封面填姓名学号、附任务书首页、嵌入 E1–E6 截图、宋体小四 1.5 倍、A4 2cm、目录与正文一致）。
 5. **答辩预演**：使用 `python -m jd_aspect_sentiment run --seed <新种子> --n-reviews 5000` 现场改条件→预测→复测；重点准备 `evidence/AI交互与决策摘录.md` 中记录的梯度检查纠错案例。
 
@@ -65,5 +66,5 @@ cd D:/shixun
 PYTHONPATH=src python -m pytest -q
 PYTHONPATH=src python -m jd_aspect_sentiment run
 bash scripts/offline_verify.sh
-bash scripts/push_to_github.sh https://github.com/<user>/<repo>.git main
+GH_TOKEN=<token> python scripts/push_via_api.py uuu841/- main   # 代理拦截 Git smart HTTP 时的 API 推送通道
 ```
