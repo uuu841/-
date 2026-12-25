@@ -137,6 +137,7 @@ class BertStyleClassifier:
             self.params[p + "beta1"] = np.zeros(D)
             self.params[p + "g2"] = np.ones(D)
             self.params[p + "beta2"] = np.zeros(D)
+            self.params[p + "log_temp"] = np.zeros(1)  # 可学习温度，初始等价于 1/sqrt(d_head)
         self.params["Wc"] = self._w((D, 3))
         self.params["bc"] = np.zeros(3)
 
@@ -155,7 +156,8 @@ class BertStyleClassifier:
             Qh = Q.reshape(B, L, H, Dh).transpose(0, 2, 1, 3)
             Kh = K.reshape(B, L, H, Dh).transpose(0, 2, 1, 3)
             Vh = V.reshape(B, L, H, Dh).transpose(0, 2, 1, 3)
-            scores = Qh @ Kh.transpose(0, 1, 3, 2) / math.sqrt(Dh)
+            scale = math.exp(-float(P[p + "log_temp"][0])) / math.sqrt(Dh)
+            scores = Qh @ Kh.transpose(0, 1, 3, 2) * scale
             scores = scores + (1.0 - mask[:, None, None, :]) * (-1e9)
             attn = _softmax(scores)
             ctx = (attn @ Vh).transpose(0, 2, 1, 3).reshape(B, L, D)
@@ -218,9 +220,11 @@ class BertStyleClassifier:
             dattn = dctx @ Vh.transpose(0, 1, 3, 2)
             dscores = attn * (dattn - (dattn * attn).sum(axis=-1, keepdims=True))
             dscores *= mask[:, None, None, :]
-            inv_sqrt = 1.0 / math.sqrt(Dh)
-            dQh = dscores @ Kh * inv_sqrt
-            dKh = dscores.transpose(0, 1, 3, 2) @ Qh * inv_sqrt
+            scale = math.exp(-float(P[p + "log_temp"][0])) / math.sqrt(Dh)
+            raw_scores = Qh @ Kh.transpose(0, 1, 3, 2)
+            g[p + "log_temp"] = np.array([-scale * float(np.sum(dscores * raw_scores))])
+            dQh = dscores @ Kh * scale
+            dKh = dscores.transpose(0, 1, 3, 2) @ Qh * scale
             dQ = dQh.transpose(0, 2, 1, 3).reshape(-1, D)
             dK = dKh.transpose(0, 2, 1, 3).reshape(-1, D)
             dV = dVh.transpose(0, 2, 1, 3).reshape(-1, D)

@@ -1,0 +1,64 @@
+﻿diff --git "a/evidence/candidate_patches/P1-\345\217\257\345\255\246\344\271\240\346\263\250\346\204\217\345\212\233\346\270\251\345\272\246.md" "b/evidence/candidate_patches/P1-\345\217\257\345\255\246\344\271\240\346\263\250\346\204\217\345\212\233\346\270\251\345\272\246.md"
+index f481a0b..97ce278 100644
+--- "a/evidence/candidate_patches/P1-\345\217\257\345\255\246\344\271\240\346\263\250\346\204\217\345\212\233\346\270\251\345\272\246.md"
++++ "b/evidence/candidate_patches/P1-\345\217\257\345\255\246\344\271\240\346\263\250\346\204\217\345\212\233\346\270\251\345\272\246.md"
+@@ -26,12 +26,11 @@
+          g["Wc"] = (dlogits.T @ cls).T
+          g["bc"] = dlogits.sum(axis=0)
+ +        for l in range(self.layers):
+-+            p = f"L{l}_"
+-+            scale = math.exp(-float(P[p + "log_temp"][0])) / math.sqrt(self.d_head)
+++            p = f1loat(P[p + "log_temp"][0])) / math.sqrt(self.d_head)
+ +            dscores = (caches[l]["attn"] * (caches[l]["attn"] - caches[l]["attn"]))  # 鍗犱綅锛岄渶鎸夊疄闄?dscores 鍥炰紶
+ ```
+ 
+-> 娉ㄦ剰锛氭渶鍚庝竴涓?hunk 鏄?*鏁呮剰鐣欑┖鐨勫疄鐜版彁绀?*锛屽畬鏁寸殑 `log_temp` 姊害闇€瑕佷粠 `dscores @ Kh^T * scale` 瀵?`log_temp` 姹傚寰楀埌锛?+> 娉ㄦ剰锛氭渶鍚庝竴涓?hunk 鏄?*鏁呮剰鐣欑┖鐨勫疄鐜版彁绀?*锛屽畬鏁寸殑 `log_temp` 姊害闇€瑕佷粠 `dscores @ Kh^T * scale` 瀵?`log_temp` 姹傚寰楀埌锛? 
+ > `d(log_temp) = -scale * sum(dscores * (Qh @ Kh^T))`銆傝鏈汉鎺ㄥ骞惰ˉ涓婏紝涓嶈鐓ф妱鍗犱綅浠ｇ爜銆? 
+ ## 3. 楠岃瘉鍛戒护
+@@ -59,5 +58,23 @@ PYTHONPATH=src python -m jd_aspect_sentiment run --n-reviews 3000 --epochs 6 --t
+ - 瀹炴祴鎸囨爣鍙樺寲濡備綍锛熸槸鍚﹂噰绾宠鏀瑰姩锛屼负浠€涔堬紵
+ 
+ ```text
+-銆愬緟鏈汉濉啓銆?+涓轰粈涔堝紩鍏ュ彲瀛︿範娓╁害
++
++鏍囧噯缂╂斁鐨勫嚭鍙戠偣锛氬亣璁?Q銆並 鐨勫垎閲忕嫭绔嬨€佸潎鍊?0銆佹柟宸?1锛屽垯鐐圭Н鏂瑰樊涓?\(d_{\text{head}}\)锛岄櫎浠?\(\sqrt{d_{\text{head}}}\) 鍚庢柟宸洖鍒?1锛岄伩鍏?softmax 杈撳叆杩囧ぇ銆佹搴︽秷澶便€備絾杩欐槸鐞嗘兂鎯呭喌锛岃缁冨悗 Q銆並 涓嶅啀鐙珛锛岃繖涓亣璁句笉鍐嶄弗鏍兼垚绔媅Dive into ...](https://d2l.ai/chapter_attention/attention-scoring.html?f_link_type=f_linkinlinenote&flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiIyN2YwMjQ4ZWIyMzY0Y2U5LTVmZjIzZmMzNjI5Zjc2YmIifQ%3D%3D)銆?+寮曞叆鍙涔犳俯搴︾殑鐩殑锛?+1. 鑷€傚簲鎺у埗娉ㄦ剰鍔涢攼搴︼細娓╁害浣?鈫?娉ㄦ剰鍔涙洿闆嗕腑锛堟洿纭級锛涙俯搴﹂珮 鈫?鍒嗗竷鏇村钩婊戯紙鏇磋蒋锛夈€備笉鍚屽眰銆佷笉鍚屽ご銆佷笉鍚屼换鍔￠€傚悎涓嶅悓閿愬害锛屼笉蹇呬竴鍒€鍒囥€?+2. 缂撹В璁粌涓嶇ǔ瀹?/ 娉ㄦ剰鍔涘潔缂╋細娣卞眰銆侀暱涓婁笅鏂囥€佸ぇ妯″瀷瀹规槗鍑虹幇娉ㄦ剰鍔涜繃浜庨泦涓垨鑰呭嚑涔庡潎鍖€锛屽彲瀛︿範娓╁害鍙互甯姪浼樺寲锛岀淮鎸佸悎閫傜殑娉ㄦ剰鍔涚喌锛屾敼鍠勬敹鏁涖€?+3. 閫傞厤涓嶅悓浠诲姟鍋忓ソ锛氭湁鐨勪换鍔￠渶瑕佸己鑱氱劍锛堟绱€佸疄浣撳榻愶級锛屾湁鐨勯渶瑕佹煍鍜岃瀺鍚堝涓笂涓嬫枃锛堣瑷€寤烘ā锛夛紝妯″瀷鑷繁瀛﹀埌鍚堥€傚昂搴︺€?+4. 鍏煎 QK 褰掍竴鍖栥€佷綑寮︽敞鎰忓姏绛夊彉浣擄細渚嬪 Swin V2銆丵KNorm 鐢ㄥ彲瀛︿範鏍囬噺浠ｆ浛鍥哄畾 \(\sqrt{d}\)锛屼笉鍐嶄緷璧栧ご缁村害鍐冲畾缂╂斁銆?+姊害鏄崯澶变笂鍗囨渶蹇柟鍚戯紝閾惧紡娉曞垯姹傚嚭姊害锛涗负鏈€灏忓寲鎹熷け锛屽弬鏁版部姊害鍙嶆柟鍚戞洿鏂帮紝鍥犳鏇存柊寮忓甫鏈夎礋鍙枫€?+瀹炴祴鎸囨爣鍙樺寲
++1. 璁粌鎹熷け锛氭寔缁笂鍗囷紝涓嶄細鏀舵暃锛屼弗閲嶆椂鍑虹幇 loss 鐖嗙偢銆丯aN銆?+2. 璁粌绮惧害锛氫笉鏂彉宸紝妯″瀷鏈濈潃 鈥滃仛閿欌€?鐨勬柟鍚戞洿鏂般€?+3. 楠岃瘉闆嗘寚鏍囷細鍚屾鎭跺寲锛屽畬鍏ㄦ棤娉曞緱鍒板彲鐢ㄦā鍨嬨€?+4. 鐗逛緥锛氬鏋滅洰鏍囨湰韬槸鏈€澶у寲涓€涓敹鐩婂嚱鏁帮紙涓嶆槸鏈€灏忓寲鎹熷け锛夛紝姝ゆ椂鍘绘帀璐熷彿锛屾寚鏍囨墠浼氬彉濂姐€?+鏄惁閲囩撼 + 鍘熷洜
++ 甯歌鐩戠潱瀛︿範锛堟渶灏忓寲鎹熷け锛夛細涓嶉噰绾炽€?+姊害鎸囧悜鎹熷け涓婂崌鏈€蹇柟鍚戯紝鍘绘帀璐熷彿灏辨槸娌挎搴︽柟鍚戞洿鏂帮紝浼氫笉鏂澶ф崯澶憋紝妯″瀷鏃犳硶瀛﹀埌鎷熷悎鐩爣銆?+濡傛灉鐩爣鏄渶澶у寲鐩爣鍑芥暟锛堝寮哄寲瀛︿範鍥炴姤銆佸姣斿涔犵浉浼煎害銆佺敓鎴愪换鍔℃煇浜涘鍔憋級锛氬彲浠ラ噰绾筹紝姝ゆ椂绠楁硶鏈韩灏辨槸姊害涓婂崌锛屾洿鏂扮敤鍔犲彿鏄悎鐞嗚璁°€?+
+ ```
+diff --git a/src/jd_aspect_sentiment/models/bert_encoder.py b/src/jd_aspect_sentiment/models/bert_encoder.py
+index b9c9d68..51c8367 100644
+--- a/src/jd_aspect_sentiment/models/bert_encoder.py
++++ b/src/jd_aspect_sentiment/models/bert_encoder.py
+@@ -137,6 +137,7 @@ class BertStyleClassifier:
+             self.params[p + "beta1"] = np.zeros(D)
+             self.params[p + "g2"] = np.ones(D)
+             self.params[p + "beta2"] = np.zeros(D)
++            self.params[p + "log_temp"] = np.zeros(1)  # 鍙涔犳俯搴︼紝鍒濆绛変环浜?1/sqrt(d_head)
+         self.params["Wc"] = self._w((D, 3))
+         self.params["bc"] = np.zeros(3)
+ 
+@@ -155,7 +156,8 @@ class BertStyleClassifier:
+             Qh = Q.reshape(B, L, H, Dh).transpose(0, 2, 1, 3)
+             Kh = K.reshape(B, L, H, Dh).transpose(0, 2, 1, 3)
+             Vh = V.reshape(B, L, H, Dh).transpose(0, 2, 1, 3)
+-            scores = Qh @ Kh.transpose(0, 1, 3, 2) / math.sqrt(Dh)
++            scale = math.exp(-float(P[p + "log_temp"][0])) / math.sqrt(Dh)
++            scores = Qh @ Kh.transpose(0, 1, 3, 2) * scale
+             scores = scores + (1.0 - mask[:, None, None, :]) * (-1e9)
+             attn = _softmax(scores)
+             ctx = (attn @ Vh).transpose(0, 2, 1, 3).reshape(B, L, D)
+@@ -218,9 +220,11 @@ class BertStyleClassifier:
+             dattn = dctx @ Vh.transpose(0, 1, 3, 2)
+             dscores = attn * (dattn - (dattn * attn).sum(axis=-1, keepdims=True))
+             dscores *= mask[:, None, None, :]
+-            inv_sqrt = 1.0 / math.sqrt(Dh)
+-            dQh = dscores @ Kh * inv_sqrt
+-            dKh = dscores.transpose(0, 1, 3, 2) @ Qh * inv_sqrt
++            scale = math.exp(-float(P[p + "log_temp"][0])) / math.sqrt(Dh)
++            raw_scores = Qh @ Kh.transpose(0, 1, 3, 2)
++            g[p + "log_temp"] = np.array([-scale * float(np.sum(dscores * raw_scores))])
++            dQh = dscores @ Kh * scale
++            dKh = dscores.transpose(0, 1, 3, 2) @ Qh * scale
+             dQ = dQh.transpose(0, 2, 1, 3).reshape(-1, D)
+             dK = dKh.transpose(0, 2, 1, 3).reshape(-1, D)
+             dV = dVh.transpose(0, 2, 1, 3).reshape(-1, D)
