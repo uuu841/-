@@ -1,0 +1,102 @@
+{
+  "label_policy": "评论级金标准=score映射；分句级=情感词典+评分先验弱监督银标准",
+  "gold_source": "真实 score（1-2 负向 / 3 中性 / 4-5 正向）",
+  "review_count": 66674,
+  "gold_distribution": {
+    "positive": 65234,
+    "neutral": 757,
+    "negative": 683
+  },
+  "metrics": {
+    "n": 66674,
+    "accuracy": 0.7128,
+    "macro_f1": 0.2889,
+    "per_class": {
+      "negative": {
+        "precision": 0.013,
+        "recall": 0.1977,
+        "f1": 0.0244,
+        "support": 683
+      },
+      "neutral": {
+        "precision": 0.0049,
+        "recall": 0.0515,
+        "f1": 0.009,
+        "support": 757
+      },
+      "positive": {
+        "precision": 0.9783,
+        "recall": 0.7259,
+        "f1": 0.8334,
+        "support": 65234
+      }
+    },
+    "confusion_matrix": {
+      "negative": {
+        "negative": 135,
+        "neutral": 62,
+        "positive": 486
+      },
+      "neutral": {
+        "negative": 152,
+        "neutral": 39,
+        "positive": 566
+      },
+      "positive": {
+        "negative": 10094,
+        "neutral": 7787,
+        "positive": 47353
+      }
+    },
+    "pred_distribution": {
+      "positive": 48405,
+      "negative": 10381,
+      "neutral": 7888
+    }
+  },
+  "majority_baseline": {
+    "n": 66674,
+    "accuracy": 0.9784,
+    "macro_f1": 0.3297,
+    "per_class": {
+      "negative": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 683
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 757
+      },
+      "positive": {
+        "precision": 0.9784,
+        "recall": 1.0,
+        "f1": 0.9891,
+        "support": 65234
+      }
+    },
+    "confusion_matrix": {
+      "negative": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 683
+      },
+      "neutral": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 757
+      },
+      "positive": {
+        "negative": 0,
+        "neutral": 0,
+        "positive": 65234
+      }
+    },
+    "pred_distribution": {
+      "positive": 66674
+    }
+  }
+}

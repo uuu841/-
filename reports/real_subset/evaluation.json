@@ -1,0 +1,539 @@
+{
+  "config": {
+    "seed": 20261012,
+    "n_reviews": 30000,
+    "noise_rate": 0.08,
+    "topics": 8,
+    "lda_iters": 10,
+    "lda_docs": 600,
+    "alpha": 0.1,
+    "beta": 0.01,
+    "epochs": 4,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "d_model": 64,
+    "heads": 4,
+    "layers": 2,
+    "max_len": 24,
+    "test_size": 0.2,
+    "train_clauses": 2000,
+    "top_pain": 5,
+    "input_csv": "data/real_subset.csv",
+    "output_dir": "data\\real_subset_out",
+    "report_dir": "reports\\real_subset"
+  },
+  "source": "jd_real_csv:data\\real_subset.csv",
+  "real_dataset_meta": {
+    "encoding": "gb18030",
+    "template_filtered": 0,
+    "brands": [
+      "华为",
+      "小米",
+      "红米"
+    ],
+    "date_range": [
+      "2022/10/1 21:10",
+      "2024/4/9 9:57"
+    ],
+    "label_policy": "评论级金标准=score映射；分句级=情感词典+评分先验弱监督银标准",
+    "weak_clause_total": 46957,
+    "raw_count": 20000
+  },
+  "real_review_gold_eval": {
+    "label_policy": "评论级金标准=score映射；分句级=情感词典+评分先验弱监督银标准",
+    "gold_source": "真实 score（1-2 负向 / 3 中性 / 4-5 正向）",
+    "gold_distribution": {
+      "positive": 19466,
+      "neutral": 192,
+      "negative": 44
+    },
+    "sampling": {
+      "train": 8142,
+      "test": 1594,
+      "stratified": true
+    },
+    "class_weighted_review_classifier": {
+      "model": "TF-IDF + LogisticRegression (class_weight=True, max_features=4000)",
+      "metrics": {
+        "n": 1594,
+        "accuracy": 0.9316,
+        "macro_f1": 0.4697,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 44
+          },
+          "neutral": {
+            "precision": 0.3,
+            "recall": 0.78,
+            "f1": 0.4333,
+            "support": 50
+          },
+          "positive": {
+            "precision": 0.9877,
+            "recall": 0.964,
+            "f1": 0.9757,
+            "support": 1500
+          }
+        },
+        "confusion_matrix": {
+          "negative": {
+            "negative": 0,
+            "neutral": 37,
+            "positive": 7
+          },
+          "neutral": {
+            "negative": 0,
+            "neutral": 39,
+            "positive": 11
+          },
+          "positive": {
+            "negative": 0,
+            "neutral": 54,
+            "positive": 1446
+          }
+        },
+        "pred_distribution": {
+          "positive": 1464,
+          "neutral": 130
+        }
+      },
+      "majority_baseline": {
+        "n": 1594,
+        "accuracy": 0.941,
+        "macro_f1": 0.3232,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 44
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 50
+          },
+          "positive": {
+            "precision": 0.941,
+            "recall": 1.0,
+            "f1": 0.9696,
+            "support": 1500
+          }
+        },
+        "confusion_matrix": {
+          "negative": {
+            "negative": 0,
+            "neutral": 0,
+            "positive": 44
+          },
+          "neutral": {
+            "negative": 0,
+            "neutral": 0,
+            "positive": 50
+          },
+          "positive": {
+            "negative": 0,
+            "neutral": 0,
+            "positive": 1500
+          }
+        },
+        "pred_distribution": {
+          "positive": 1594
+        }
+      }
+    },
+    "weak_clause_aggregation_eval": {
+      "n": 1594,
+      "accuracy": 0.931,
+      "macro_f1": 0.3727,
+      "per_class": {
+        "negative": {
+          "precision": 0.1714,
+          "recall": 0.1364,
+          "f1": 0.1519,
+          "support": 44
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 50
+        },
+        "positive": {
+          "precision": 0.948,
+          "recall": 0.9853,
+          "f1": 0.9663,
+          "support": 1500
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 6,
+          "neutral": 0,
+          "positive": 38
+        },
+        "neutral": {
+          "negative": 7,
+          "neutral": 0,
+          "positive": 43
+        },
+        "positive": {
+          "negative": 22,
+          "neutral": 0,
+          "positive": 1478
+        }
+      },
+      "pred_distribution": {
+        "positive": 1559,
+        "negative": 35
+      }
+    },
+    "conclusion": "真实电商评论 97.8% 为好评，未加权模型退化为多数类；引入类别平衡加权后评论级 macro-F1 显著提升。"
+  },
+  "reproducibility": {
+    "raw_csv_sha256": "a69b11de5467ad5820cd32b2e148cdcad2b5acdf2bdd42beebe1837a57a011ed",
+    "clean_csv_sha256": "c7cf5c90c0b13e13eb5ccfae5e5d25f11efe07982b7bdf8d2b5a7f9b296ec97e"
+  },
+  "data_quality": {
+    "raw_count": 20000,
+    "html_fixed": 0,
+    "ad_filtered": 0,
+    "empty_filtered": 0,
+    "dup_filtered": 298,
+    "invalid_rating_filtered": 0,
+    "clean_count": 19702,
+    "clause_count": 46957,
+    "aspect_coverage": {
+      "其他": 14023,
+      "价格": 6481,
+      "屏幕": 6231,
+      "性能": 4209,
+      "续航": 3754,
+      "外观": 3643,
+      "拍照": 3440,
+      "物流": 3364,
+      "系统": 1022,
+      "售后": 678,
+      "散热": 112
+    },
+    "retention_rate": 0.9851
+  },
+  "lda": {
+    "uci_coherence": 0.464267,
+    "topics": [
+      {
+        "topic_id": 0,
+        "aspect": "物流",
+        "match_score": 6,
+        "top_words": [
+          "非常",
+          "满意",
+          "服务",
+          "质量",
+          "物流",
+          "价格",
+          "速度",
+          "包装",
+          "发货",
+          "喜欢"
+        ]
+      },
+      {
+        "topic_id": 1,
+        "aspect": "价格",
+        "match_score": 4,
+        "top_words": [
+          "手机",
+          "非常",
+          "价比",
+          "性价",
+          "小米",
+          "性价比",
+          "充电",
+          "值",
+          "比高",
+          "可以"
+        ]
+      },
+      {
+        "topic_id": 2,
+        "aspect": "外观",
+        "match_score": 4,
+        "top_words": [
+          "非常",
+          "手感",
+          "清晰",
+          "拍照",
+          "常好",
+          "外观",
+          "舒服",
+          "功能",
+          "问题",
+          "显示"
+        ]
+      },
+      {
+        "topic_id": 3,
+        "aspect": "外观",
+        "match_score": 4,
+        "top_words": [
+          "拍照",
+          "外观",
+          "质感",
+          "手机",
+          "屏幕",
+          "非常",
+          "速度",
+          "续航",
+          "好看",
+          "小米"
+        ]
+      },
+      {
+        "topic_id": 4,
+        "aspect": "外观",
+        "match_score": 6,
+        "top_words": [
+          "小米",
+          "14",
+          "米1",
+          "手感",
+          "手机",
+          "系统",
+          "设计",
+          "握持",
+          "游戏",
+          "操作"
+        ]
+      },
+      {
+        "topic_id": 5,
+        "aspect": "性能",
+        "match_score": 2,
+        "top_words": [
+          "小米",
+          "流畅",
+          "米1",
+          "14",
+          "而且",
+          "京东",
+          "超级",
+          "整体",
+          "一直",
+          "可以"
+        ]
+      },
+      {
+        "topic_id": 6,
+        "aspect": "屏幕",
+        "match_score": 2,
+        "top_words": [
+          "拍照",
+          "屏幕",
+          "外观",
+          "待机",
+          "效果",
+          "运行",
+          "音效",
+          "照效",
+          "行速",
+          "速度"
+        ]
+      },
+      {
+        "topic_id": 7,
+        "aspect": "屏幕",
+        "match_score": 4,
+        "top_words": [
+          "手机",
+          "拍照",
+          "非常",
+          "时间",
+          "小屏",
+          "电池",
+          "流畅",
+          "色彩",
+          "系统",
+          "屏幕"
+        ]
+      }
+    ]
+  },
+  "models": {
+    "bert_style_transformer": {
+      "n": 9390,
+      "accuracy": 0.957,
+      "macro_f1": 0.4312,
+      "per_class": {
+        "negative": {
+          "precision": 0.5329,
+          "recall": 0.2242,
+          "f1": 0.3156,
+          "support": 397
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "positive": {
+          "precision": 0.9647,
+          "recall": 0.9915,
+          "f1": 0.9779,
+          "support": 8973
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 89,
+          "neutral": 0,
+          "positive": 308
+        },
+        "neutral": {
+          "negative": 2,
+          "neutral": 0,
+          "positive": 18
+        },
+        "positive": {
+          "negative": 76,
+          "neutral": 0,
+          "positive": 8897
+        }
+      },
+      "pred_distribution": {
+        "positive": 9223,
+        "negative": 167
+      }
+    },
+    "tfidf_logreg_baseline": {
+      "n": 9390,
+      "accuracy": 0.9556,
+      "macro_f1": 0.3258,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 397
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "positive": {
+          "precision": 0.9556,
+          "recall": 1.0,
+          "f1": 0.9773,
+          "support": 8973
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 397
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 20
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 8973
+        }
+      },
+      "pred_distribution": {
+        "positive": 9390
+      }
+    },
+    "majority_baseline": {
+      "n": 9390,
+      "accuracy": 0.9556,
+      "macro_f1": 0.3258,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 397
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20
+        },
+        "positive": {
+          "precision": 0.9556,
+          "recall": 1.0,
+          "f1": 0.9773,
+          "support": 8973
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 397
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 20
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 8973
+        }
+      },
+      "pred_distribution": {
+        "positive": 9390
+      }
+    },
+    "bert_loss_history": [
+      0.328173,
+      0.211595,
+      0.173043,
+      0.09296
+    ]
+  },
+  "conservation": {
+    "clause_total": 46957,
+    "aggregated_total": 46957,
+    "consistent": true
+  },
+  "timings_sec": {
+    "generate_sec": 0.614,
+    "clean_sec": 3.289,
+    "lda_sec": 29.276,
+    "bert_train_sec": 16.381,
+    "bert_infer_sec": 8.453,
+    "baseline_sec": 6.919,
+    "aggregate_sec": 57.1,
+    "total_sec": 135.833
+  },
+  "peak_memory_mb": 1095.77,
+  "aspects": [
+    "屏幕",
+    "续航",
+    "拍照",
+    "性能",
+    "系统",
+    "散热",
+    "外观",
+    "价格",
+    "物流",
+    "售后"
+  ]
+}

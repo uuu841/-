@@ -1,0 +1,488 @@
+{
+  "config": {
+    "seed": 20261012,
+    "n_reviews": 30000,
+    "noise_rate": 0.08,
+    "topics": 8,
+    "lda_iters": 10,
+    "lda_docs": 600,
+    "alpha": 0.1,
+    "beta": 0.01,
+    "epochs": 4,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "d_model": 64,
+    "heads": 4,
+    "layers": 2,
+    "max_len": 24,
+    "test_size": 0.2,
+    "train_clauses": 2000,
+    "top_pain": 5,
+    "input_csv": "C:/Users/李宇/Downloads/data.csv",
+    "output_dir": "data\\real_smoke",
+    "report_dir": "reports\\real_smoke"
+  },
+  "source": "jd_real_csv:C:\\Users\\李宇\\Downloads\\data.csv",
+  "real_dataset_meta": {
+    "encoding": "gb18030",
+    "template_filtered": 112,
+    "brands": [
+      "华为",
+      "小米",
+      "红米",
+      "荣耀"
+    ],
+    "date_range": [
+      "2021/10/1 10:13",
+      "2024/4/9 9:57"
+    ],
+    "label_policy": "评论级金标准=score映射；分句级=情感词典+评分先验弱监督银标准",
+    "weak_clause_total": 148361,
+    "raw_count": 69649
+  },
+  "real_review_gold_eval": {
+    "label_policy": "评论级金标准=score映射；分句级=情感词典+评分先验弱监督银标准",
+    "gold_source": "真实 score（1-2 负向 / 3 中性 / 4-5 正向）",
+    "review_count": 66674,
+    "gold_distribution": {
+      "positive": 65234,
+      "neutral": 757,
+      "negative": 683
+    },
+    "metrics": {
+      "n": 66674,
+      "accuracy": 0.7128,
+      "macro_f1": 0.2889,
+      "per_class": {
+        "negative": {
+          "precision": 0.013,
+          "recall": 0.1977,
+          "f1": 0.0244,
+          "support": 683
+        },
+        "neutral": {
+          "precision": 0.0049,
+          "recall": 0.0515,
+          "f1": 0.009,
+          "support": 757
+        },
+        "positive": {
+          "precision": 0.9783,
+          "recall": 0.7259,
+          "f1": 0.8334,
+          "support": 65234
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 135,
+          "neutral": 62,
+          "positive": 486
+        },
+        "neutral": {
+          "negative": 152,
+          "neutral": 39,
+          "positive": 566
+        },
+        "positive": {
+          "negative": 10094,
+          "neutral": 7787,
+          "positive": 47353
+        }
+      },
+      "pred_distribution": {
+        "positive": 48405,
+        "negative": 10381,
+        "neutral": 7888
+      }
+    },
+    "majority_baseline": {
+      "n": 66674,
+      "accuracy": 0.9784,
+      "macro_f1": 0.3297,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 683
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 757
+        },
+        "positive": {
+          "precision": 0.9784,
+          "recall": 1.0,
+          "f1": 0.9891,
+          "support": 65234
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 683
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 757
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 65234
+        }
+      },
+      "pred_distribution": {
+        "positive": 66674
+      }
+    }
+  },
+  "reproducibility": {
+    "raw_csv_sha256": "7bfdd174344cb5087162964384561cb5909a1f1edd3e0af68876da91bb3949c5",
+    "clean_csv_sha256": "36276d0264cf14a6eaf76974f8e3f7a538a84f72971b3059182e316daca350ee"
+  },
+  "data_quality": {
+    "raw_count": 69649,
+    "html_fixed": 0,
+    "ad_filtered": 0,
+    "empty_filtered": 431,
+    "dup_filtered": 2544,
+    "invalid_rating_filtered": 0,
+    "clean_count": 66674,
+    "clause_count": 148361,
+    "aspect_coverage": {
+      "其他": 47548,
+      "屏幕": 20557,
+      "价格": 17235,
+      "续航": 12535,
+      "性能": 12028,
+      "外观": 11485,
+      "物流": 11001,
+      "拍照": 9842,
+      "系统": 3870,
+      "售后": 1999,
+      "散热": 261
+    },
+    "retention_rate": 0.9573
+  },
+  "lda": {
+    "uci_coherence": 0.464267,
+    "topics": [
+      {
+        "topic_id": 0,
+        "aspect": "物流",
+        "match_score": 6,
+        "top_words": [
+          "非常",
+          "满意",
+          "服务",
+          "质量",
+          "物流",
+          "价格",
+          "速度",
+          "包装",
+          "发货",
+          "喜欢"
+        ]
+      },
+      {
+        "topic_id": 1,
+        "aspect": "价格",
+        "match_score": 4,
+        "top_words": [
+          "手机",
+          "非常",
+          "价比",
+          "性价",
+          "小米",
+          "性价比",
+          "充电",
+          "值",
+          "比高",
+          "可以"
+        ]
+      },
+      {
+        "topic_id": 2,
+        "aspect": "外观",
+        "match_score": 4,
+        "top_words": [
+          "非常",
+          "手感",
+          "清晰",
+          "拍照",
+          "常好",
+          "外观",
+          "舒服",
+          "功能",
+          "问题",
+          "显示"
+        ]
+      },
+      {
+        "topic_id": 3,
+        "aspect": "外观",
+        "match_score": 4,
+        "top_words": [
+          "拍照",
+          "外观",
+          "质感",
+          "手机",
+          "屏幕",
+          "非常",
+          "速度",
+          "续航",
+          "好看",
+          "小米"
+        ]
+      },
+      {
+        "topic_id": 4,
+        "aspect": "外观",
+        "match_score": 6,
+        "top_words": [
+          "小米",
+          "14",
+          "米1",
+          "手感",
+          "手机",
+          "系统",
+          "设计",
+          "握持",
+          "游戏",
+          "操作"
+        ]
+      },
+      {
+        "topic_id": 5,
+        "aspect": "性能",
+        "match_score": 2,
+        "top_words": [
+          "小米",
+          "流畅",
+          "米1",
+          "14",
+          "而且",
+          "京东",
+          "超级",
+          "整体",
+          "一直",
+          "可以"
+        ]
+      },
+      {
+        "topic_id": 6,
+        "aspect": "屏幕",
+        "match_score": 2,
+        "top_words": [
+          "拍照",
+          "屏幕",
+          "外观",
+          "待机",
+          "效果",
+          "运行",
+          "音效",
+          "照效",
+          "行速",
+          "速度"
+        ]
+      },
+      {
+        "topic_id": 7,
+        "aspect": "屏幕",
+        "match_score": 4,
+        "top_words": [
+          "手机",
+          "拍照",
+          "非常",
+          "时间",
+          "小屏",
+          "电池",
+          "流畅",
+          "色彩",
+          "系统",
+          "屏幕"
+        ]
+      }
+    ]
+  },
+  "models": {
+    "bert_style_transformer": {
+      "n": 29671,
+      "accuracy": 0.861,
+      "macro_f1": 0.5231,
+      "per_class": {
+        "negative": {
+          "precision": 0.7271,
+          "recall": 0.5973,
+          "f1": 0.6558,
+          "support": 6419
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 109
+        },
+        "positive": {
+          "precision": 0.89,
+          "recall": 0.9383,
+          "f1": 0.9135,
+          "support": 23143
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 3834,
+          "neutral": 0,
+          "positive": 2585
+        },
+        "neutral": {
+          "negative": 10,
+          "neutral": 0,
+          "positive": 99
+        },
+        "positive": {
+          "negative": 1429,
+          "neutral": 0,
+          "positive": 21714
+        }
+      },
+      "pred_distribution": {
+        "positive": 24398,
+        "negative": 5273
+      }
+    },
+    "tfidf_logreg_baseline": {
+      "n": 29671,
+      "accuracy": 0.8626,
+      "macro_f1": 0.4927,
+      "per_class": {
+        "negative": {
+          "precision": 0.9726,
+          "recall": 0.3926,
+          "f1": 0.5594,
+          "support": 6419
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 109
+        },
+        "positive": {
+          "precision": 0.852,
+          "recall": 0.997,
+          "f1": 0.9188,
+          "support": 23143
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 2520,
+          "neutral": 0,
+          "positive": 3899
+        },
+        "neutral": {
+          "negative": 1,
+          "neutral": 0,
+          "positive": 108
+        },
+        "positive": {
+          "negative": 70,
+          "neutral": 0,
+          "positive": 23073
+        }
+      },
+      "pred_distribution": {
+        "positive": 27080,
+        "negative": 2591
+      }
+    },
+    "majority_baseline": {
+      "n": 29671,
+      "accuracy": 0.78,
+      "macro_f1": 0.2921,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6419
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 109
+        },
+        "positive": {
+          "precision": 0.78,
+          "recall": 1.0,
+          "f1": 0.8764,
+          "support": 23143
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 6419
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 109
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 23143
+        }
+      },
+      "pred_distribution": {
+        "positive": 29671
+      }
+    },
+    "bert_loss_history": [
+      0.653123,
+      0.507884,
+      0.345221,
+      0.239078
+    ]
+  },
+  "conservation": {
+    "clause_total": 148361,
+    "aggregated_total": 148361,
+    "consistent": true
+  },
+  "timings_sec": {
+    "generate_sec": 2.015,
+    "clean_sec": 11.84,
+    "lda_sec": 31.21,
+    "bert_train_sec": 18.87,
+    "bert_infer_sec": 29.644,
+    "baseline_sec": 17.612,
+    "aggregate_sec": 181.479,
+    "total_sec": 295.044
+  },
+  "peak_memory_mb": 3291.22,
+  "aspects": [
+    "屏幕",
+    "续航",
+    "拍照",
+    "性能",
+    "系统",
+    "散热",
+    "外观",
+    "价格",
+    "物流",
+    "售后"
+  ]
+}

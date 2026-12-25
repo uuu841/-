@@ -26,13 +26,18 @@
 | M7 测试/CI/证据 | 完成 | `tests/`、`evidence/`、`scripts/`、`.github/workflows/ci.yml`、`evidence/PR与CI真实证据看板.png` |
 | M8 报告 | 初稿完成 | `reports/实训报告初稿.md`（5051 汉字，小结 1754 汉字） |
 
-### 实测结果（默认配置，seed=20261012）
+### 实测结果（主结果：真实京东评论 `C:/Users/李宇/Downloads/data.csv`）
 
-- 清洗后评论 29,998 条 / 分句 72,806 条；空文本、重复、非法评分均为 0
-- LDA UCI Coherence = **0.4116**（阈值 ≥0.35）
-- BERT 式编码器 macro-F1 = **0.9519**（阈值 ≥0.90）> TF-IDF+LR 0.9408 > 多数类 0.2430
-- 分布守恒 True；`pytest -q` **23 passed**；耗时 335.12 s；峰值内存 482.36 MB
-- 全量日志：`evidence/full_run.log`；评测：`reports/evaluation.json`；痛点与建议：`reports/pain_points.md`
+- 原始 69,761 条，清洗后 66,674 条 / 148,361 分句；保留率 95.73%；丢弃 `nickname`，过滤 112 条默认模板
+- LDA UCI Coherence = **0.4647**（阈值 ≥0.35）
+- 分句级（弱监督银标准）BERT macro-F1 = **0.4813** > TF-IDF+LR 0.3249 = 多数类 0.3249
+- 评论级（真实 score 金标准，类别平衡加权）accuracy = **0.8965**、macro-F1 = **0.7523** >> 多数类 0.3042、分句聚合 0.4449
+- 痛点 TOP-5：散热、性能、续航、系统、其他；分布守恒 True；`pytest -q` **26 passed**；耗时 547.87 s
+- 日志与报告：`evidence/full_run_real.log`、`reports/evaluation.json`、`reports/real_review_eval.json`、`reports/pain_points.md`
+
+### 合成数据对照（离线回归基线，seed=20261012）
+
+- 29,998 条 / 72,806 分句；LDA Coherence 0.4116；BERT macro-F1 0.9519 > TF-IDF+LR 0.9408 > 多数类 0.2430；耗时 335.12 s；归档于 `reports/synthetic_baseline/`
 
 ### Git 提交历史
 
@@ -45,7 +50,7 @@ PR: https://github.com/uuu841/-/pull/1 ｜ Actions: https://github.com/uuu841/-/
 
 ## 3. 待办事项（按优先级）
 
-1. **学生本人落盘 1 项关键改动**：从 `evidence/candidate_patches/`（P1/P2/P3）选一项亲手修改、跑 `pytest` 与对比实验、填写本人解释并单独提交；提供 `git diff` 与测试输出作为 E5。
+1. **学生本人关键改动（已完成）**：P1 可学习注意力温度，本人提交 `78f4ac6`（GitHub `f50f1b6`），梯度检查 `L0_log_temp` 相对误差 0.0；差异与测试见 `evidence/关键改动_diff.txt`、`evidence/关键改动_pytest.txt`。
 2. **GitHub 推送与 PR CI**：已完成，无需再推；如需网页原图，打开 `https://github.com/uuu841/-/pull/1` 与 Actions 页面截屏（已有 API 数据看板 `evidence/PR与CI真实证据看板.png`）。完成后撤销临时 PAT。
 3. **真实界面截图**：AI 交互界面截图、里程碑树/测试输出/PR CI 网页原图；不伪造。
 4. **按模板生成终稿 .docx**：将 `reports/实训报告初稿.md` 套入 `C:\Users\李宇\Downloads\实训报告模板.doc`（封面填姓名学号、附任务书首页、嵌入 E1–E6 截图、宋体小四 1.5 倍、A4 2cm、目录与正文一致）。
@@ -64,7 +69,8 @@ PR: https://github.com/uuu841/-/pull/1 ｜ Actions: https://github.com/uuu841/-/
 ```bash
 cd D:/shixun
 PYTHONPATH=src python -m pytest -q
-PYTHONPATH=src python -m jd_aspect_sentiment run
+PYTHONPATH=src python -m jd_aspect_sentiment run --input-csv "C:/Users/李宇/Downloads/data.csv"  # 真实数据主结果
+PYTHONPATH=src python -m jd_aspect_sentiment run                                              # 合成数据回归对照
 bash scripts/offline_verify.sh
 GH_TOKEN=<token> python scripts/push_via_api.py uuu841/- main   # 代理拦截 Git smart HTTP 时的 API 推送通道
 ```

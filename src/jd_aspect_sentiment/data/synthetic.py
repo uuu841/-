@@ -191,7 +191,7 @@ def write_reviews_csv(reviews: list[dict], path: Path) -> str:
         "review_time", "content", "helpful_votes",
     ]
     with path.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(reviews)
     return hashlib.sha256(path.read_bytes()).hexdigest()

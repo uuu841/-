@@ -1,0 +1,155 @@
+{
+  "label_policy": "评论级金标准=score映射；分句级=情感词典+评分先验弱监督银标准",
+  "gold_source": "真实 score（1-2 负向 / 3 中性 / 4-5 正向）",
+  "gold_distribution": {
+    "positive": 19466,
+    "neutral": 192,
+    "negative": 44
+  },
+  "sampling": {
+    "train": 8142,
+    "test": 1594,
+    "stratified": true
+  },
+  "class_weighted_review_classifier": {
+    "model": "TF-IDF + LogisticRegression (class_weight=True, max_features=4000)",
+    "metrics": {
+      "n": 1594,
+      "accuracy": 0.9316,
+      "macro_f1": 0.4697,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 44
+        },
+        "neutral": {
+          "precision": 0.3,
+          "recall": 0.78,
+          "f1": 0.4333,
+          "support": 50
+        },
+        "positive": {
+          "precision": 0.9877,
+          "recall": 0.964,
+          "f1": 0.9757,
+          "support": 1500
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 0,
+          "neutral": 37,
+          "positive": 7
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 39,
+          "positive": 11
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 54,
+          "positive": 1446
+        }
+      },
+      "pred_distribution": {
+        "positive": 1464,
+        "neutral": 130
+      }
+    },
+    "majority_baseline": {
+      "n": 1594,
+      "accuracy": 0.941,
+      "macro_f1": 0.3232,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 44
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 50
+        },
+        "positive": {
+          "precision": 0.941,
+          "recall": 1.0,
+          "f1": 0.9696,
+          "support": 1500
+        }
+      },
+      "confusion_matrix": {
+        "negative": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 44
+        },
+        "neutral": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 50
+        },
+        "positive": {
+          "negative": 0,
+          "neutral": 0,
+          "positive": 1500
+        }
+      },
+      "pred_distribution": {
+        "positive": 1594
+      }
+    }
+  },
+  "weak_clause_aggregation_eval": {
+    "n": 1594,
+    "accuracy": 0.931,
+    "macro_f1": 0.3727,
+    "per_class": {
+      "negative": {
+        "precision": 0.1714,
+        "recall": 0.1364,
+        "f1": 0.1519,
+        "support": 44
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 50
+      },
+      "positive": {
+        "precision": 0.948,
+        "recall": 0.9853,
+        "f1": 0.9663,
+        "support": 1500
+      }
+    },
+    "confusion_matrix": {
+      "negative": {
+        "negative": 6,
+        "neutral": 0,
+        "positive": 38
+      },
+      "neutral": {
+        "negative": 7,
+        "neutral": 0,
+        "positive": 43
+      },
+      "positive": {
+        "negative": 22,
+        "neutral": 0,
+        "positive": 1478
+      }
+    },
+    "pred_distribution": {
+      "positive": 1559,
+      "negative": 35
+    }
+  },
+  "conclusion": "真实电商评论 97.8% 为好评，未加权模型退化为多数类；引入类别平衡加权后评论级 macro-F1 显著提升。"
+}

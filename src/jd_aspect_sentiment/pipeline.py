@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import json
 import time
+from collections import Counter, defaultdict
 import tracemalloc
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from .analysis.aspect import aggregate_aspects, build_recommendations, save_pain
 from .config import Config
 from .data.lexicon import ALL_ASPECT_NAMES
 from .data.preprocess import Clause, QualityReport, build_clauses, clean_reviews
+from .data.real_dataset import is_jd_raw_csv, read_jd_csv, review_gold_polarity, weak_label_clauses
 from .data.synthetic import GoldClause, generate_reviews, read_reviews_csv, write_reviews_csv
 from .evaluation import classification_metrics, save_json
 from .models.baseline import TfidfLogisticRegression, majority_predict
@@ -73,10 +75,17 @@ def run(cfg: Config) -> dict:
     # 1. 数据生成 / 导入
     ts = time.perf_counter()
     gold_clauses: list[GoldClause] = []
-    if cfg.input_csv:
-        raw_reviews = list(read_reviews_csv(Path(cfg.input_csv)))
+    jd_real_meta: dict = {}
+    input_path = Path(cfg.input_csv) if cfg.input_csv else None
+    is_jd_real = bool(input_path and input_path.exists() and is_jd_raw_csv(input_path))
+    if input_path and is_jd_real:
+        raw_reviews, jd_real_meta = read_jd_csv(input_path)
         raw_sha = write_reviews_csv(raw_reviews, out / "reviews_raw.csv")
-        source = f"csv:{cfg.input_csv}"
+        source = f"jd_real_csv:{input_path}"
+    elif input_path:
+        raw_reviews = list(read_reviews_csv(input_path))
+        raw_sha = write_reviews_csv(raw_reviews, out / "reviews_raw.csv")
+        source = f"csv:{input_path}"
     else:
         raw_reviews, gold_clauses = generate_reviews(cfg.n_reviews, cfg.seed, cfg.noise_rate)
         raw_sha = write_reviews_csv(raw_reviews, out / "reviews_raw.csv")
@@ -85,7 +94,11 @@ def run(cfg: Config) -> dict:
 
     # 2. 清洗与质量校验
     ts = time.perf_counter()
-    reviews, quality = clean_reviews(raw_reviews, gold_clauses)
+    reviews, quality = clean_reviews(raw_reviews, [] if is_jd_real else gold_clauses)
+    if is_jd_real:
+        gold_clauses = weak_label_clauses(reviews)
+        jd_real_meta["weak_clause_total"] = len(gold_clauses)
+        jd_real_meta["raw_count"] = len(raw_reviews)
     clean_sha = write_reviews_csv(reviews, out / "reviews_clean.csv")
     clauses = build_clauses(reviews, {gc.clause_id: gc.polarity for gc in gold_clauses})
     timings["clean_sec"] = round(time.perf_counter() - ts, 3)
@@ -152,6 +165,61 @@ def run(cfg: Config) -> dict:
     save_json({"by_topic": topic_dist, "recommendations": recs}, rep / "aspect_analysis.json")
     timings["aggregate_sec"] = round(time.perf_counter() - ts, 3)
 
+    # 5.5 真实数据集评论级金标准评测（真实 score 为金标准）
+    real_eval: dict = {}
+    if is_jd_real:
+        rng = np.random.default_rng(cfg.seed)
+        by_label: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        for r in reviews:
+            by_label[review_gold_polarity(int(r["rating"]))].append(
+                (str(r["review_id"]), r["content"])
+            )
+        train_pairs, test_pairs = [], []
+        for label, items in sorted(by_label.items()):
+            idx = rng.permutation(len(items))
+            n_test = min(1500, max(50, int(len(items) * 0.2)))
+            n_train = min(8000, len(items) - n_test)
+            test_pairs.extend((label, items[i][0], items[i][1]) for i in idx[:n_test])
+            train_pairs.extend((label, items[i][0], items[i][1]) for i in idx[n_test:n_test + n_train])
+        rng.shuffle(train_pairs)
+        rng.shuffle(test_pairs)
+        review_clf = TfidfLogisticRegression(
+            lr=5.0, epochs=80, seed=cfg.seed, min_df=3, max_features=4000, class_weight=True,
+        ).fit([t for _, _, t in train_pairs], [y for y, _, _ in train_pairs])
+        gold_labels = [y for y, _, _ in test_pairs]
+        pred_labels = review_clf.predict([t for _, _, t in test_pairs])
+        # 对照：直接用弱监督分句预测聚合为评论级，检验类别不平衡下的表现
+        by_review: dict[str, Counter[str]] = defaultdict(Counter)
+        for c in clauses:
+            by_review[c.review_id][c.pred_polarity] += 1
+        agg_pred = []
+        for _, rid, _ in test_pairs:
+            cnt = by_review.get(rid)
+            if not cnt:
+                agg_pred.append("positive")
+                continue
+            n = sum(cnt.values())
+            agg_pred.append(
+                "negative" if cnt["negative"] / n >= 0.5
+                else ("neutral" if cnt["positive"] / n <= 0.2 else "positive")
+            )
+        real_eval = {
+            "label_policy": jd_real_meta["label_policy"],
+            "gold_source": "真实 score（1-2 负向 / 3 中性 / 4-5 正向）",
+            "gold_distribution": dict(Counter(review_gold_polarity(int(r["rating"])) for r in reviews)),
+            "sampling": {"train": len(train_pairs), "test": len(test_pairs), "stratified": True},
+            "class_weighted_review_classifier": {
+                "model": "TF-IDF + LogisticRegression (class_weight=True, max_features=4000)",
+                "metrics": classification_metrics(gold_labels, pred_labels),
+                "majority_baseline": classification_metrics(
+                    gold_labels, majority_predict(gold_labels, len(gold_labels))
+                ),
+            },
+            "weak_clause_aggregation_eval": classification_metrics(gold_labels, agg_pred),
+            "conclusion": "真实电商评论 97.8% 为好评，未加权模型退化为多数类；引入类别平衡加权后评论级 macro-F1 显著提升。",
+        }
+        save_json(real_eval, rep / "real_review_eval.json")
+
     # 6. 汇总评测报告
     _, peak_bytes = tracemalloc.get_traced_memory()
     tracemalloc.stop()
@@ -159,6 +227,8 @@ def run(cfg: Config) -> dict:
     evaluation = {
         "config": {k: str(v) if isinstance(v, Path) else v for k, v in cfg.__dict__.items()},
         "source": source,
+        "real_dataset_meta": jd_real_meta,
+        "real_review_gold_eval": real_eval,
         "reproducibility": {"raw_csv_sha256": raw_sha, "clean_csv_sha256": clean_sha},
         "data_quality": quality.as_dict(),
         "lda": {

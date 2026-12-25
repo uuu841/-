@@ -1,0 +1,287 @@
+{
+  "by_topic": {
+    "4": {
+      "topic_id": 4,
+      "aspect": "外观",
+      "top_words": [
+        "小米",
+        "14",
+        "米1",
+        "手感",
+        "手机",
+        "系统",
+        "设计",
+        "握持",
+        "游戏",
+        "操作"
+      ],
+      "total": 8504,
+      "counts": {
+        "negative": 170,
+        "neutral": 0,
+        "positive": 8334
+      },
+      "ratios": {
+        "negative": 0.02,
+        "neutral": 0.0,
+        "positive": 0.98
+      }
+    },
+    "6": {
+      "topic_id": 6,
+      "aspect": "屏幕",
+      "top_words": [
+        "拍照",
+        "屏幕",
+        "外观",
+        "待机",
+        "效果",
+        "运行",
+        "音效",
+        "照效",
+        "行速",
+        "速度"
+      ],
+      "total": 16586,
+      "counts": {
+        "negative": 291,
+        "neutral": 0,
+        "positive": 16295
+      },
+      "ratios": {
+        "negative": 0.0175,
+        "neutral": 0.0,
+        "positive": 0.9825
+      }
+    },
+    "3": {
+      "topic_id": 3,
+      "aspect": "外观",
+      "top_words": [
+        "拍照",
+        "外观",
+        "质感",
+        "手机",
+        "屏幕",
+        "非常",
+        "速度",
+        "续航",
+        "好看",
+        "小米"
+      ],
+      "total": 4455,
+      "counts": {
+        "negative": 93,
+        "neutral": 0,
+        "positive": 4362
+      },
+      "ratios": {
+        "negative": 0.0209,
+        "neutral": 0.0,
+        "positive": 0.9791
+      }
+    },
+    "2": {
+      "topic_id": 2,
+      "aspect": "外观",
+      "top_words": [
+        "非常",
+        "手感",
+        "清晰",
+        "拍照",
+        "常好",
+        "外观",
+        "舒服",
+        "功能",
+        "问题",
+        "显示"
+      ],
+      "total": 2768,
+      "counts": {
+        "negative": 36,
+        "neutral": 0,
+        "positive": 2732
+      },
+      "ratios": {
+        "negative": 0.013,
+        "neutral": 0.0,
+        "positive": 0.987
+      }
+    },
+    "0": {
+      "topic_id": 0,
+      "aspect": "物流",
+      "top_words": [
+        "非常",
+        "满意",
+        "服务",
+        "质量",
+        "物流",
+        "价格",
+        "速度",
+        "包装",
+        "发货",
+        "喜欢"
+      ],
+      "total": 7608,
+      "counts": {
+        "negative": 115,
+        "neutral": 0,
+        "positive": 7493
+      },
+      "ratios": {
+        "negative": 0.0151,
+        "neutral": 0.0,
+        "positive": 0.9849
+      }
+    },
+    "1": {
+      "topic_id": 1,
+      "aspect": "价格",
+      "top_words": [
+        "手机",
+        "非常",
+        "价比",
+        "性价",
+        "小米",
+        "性价比",
+        "充电",
+        "值",
+        "比高",
+        "可以"
+      ],
+      "total": 5665,
+      "counts": {
+        "negative": 109,
+        "neutral": 0,
+        "positive": 5556
+      },
+      "ratios": {
+        "negative": 0.0192,
+        "neutral": 0.0,
+        "positive": 0.9808
+      }
+    },
+    "5": {
+      "topic_id": 5,
+      "aspect": "性能",
+      "top_words": [
+        "小米",
+        "流畅",
+        "米1",
+        "14",
+        "而且",
+        "京东",
+        "超级",
+        "整体",
+        "一直",
+        "可以"
+      ],
+      "total": 750,
+      "counts": {
+        "negative": 29,
+        "neutral": 0,
+        "positive": 721
+      },
+      "ratios": {
+        "negative": 0.0387,
+        "neutral": 0.0,
+        "positive": 0.9613
+      }
+    },
+    "7": {
+      "topic_id": 7,
+      "aspect": "屏幕",
+      "top_words": [
+        "手机",
+        "拍照",
+        "非常",
+        "时间",
+        "小屏",
+        "电池",
+        "流畅",
+        "色彩",
+        "系统",
+        "屏幕"
+      ],
+      "total": 621,
+      "counts": {
+        "negative": 20,
+        "neutral": 0,
+        "positive": 601
+      },
+      "ratios": {
+        "negative": 0.0322,
+        "neutral": 0.0,
+        "positive": 0.9678
+      }
+    }
+  },
+  "recommendations": [
+    {
+      "rank": 1,
+      "aspect": "散热",
+      "mentions": 112,
+      "negative_ratio": 0.1964,
+      "pain_score": 0.9285,
+      "top_negative_phrases": [
+        "唯一缺点就是发热有点明显",
+        "不发热",
+        "但使用过程感觉挺容易发烫的"
+      ],
+      "advice": "散热表现达标，可保留现有堆叠与温控方案。"
+    },
+    {
+      "rank": 2,
+      "aspect": "续航",
+      "mentions": 3754,
+      "negative_ratio": 0.0389,
+      "pain_score": 0.3202,
+      "top_negative_phrases": [
+        "电池耐用",
+        "待机时间：一天一充没问题",
+        "电池续航：电池耐用还有充电也超级快"
+      ],
+      "advice": "续航与快充表现稳定，可延续现有电源管理策略。"
+    },
+    {
+      "rank": 3,
+      "aspect": "性能",
+      "mentions": 4209,
+      "negative_ratio": 0.0375,
+      "pain_score": 0.3129,
+      "top_negative_phrases": [
+        "不卡顿",
+        "没有半点卡顿",
+        "无论是玩游戏、看视频还是日常使用都能满足用户的需求"
+      ],
+      "advice": "性能与帧率表现稳定，可维持当前调度策略。"
+    },
+    {
+      "rank": 4,
+      "aspect": "其他",
+      "mentions": 14023,
+      "negative_ratio": 0.021,
+      "pain_score": 0.2005,
+      "top_negative_phrases": [
+        "平常用基本没有问题",
+        "下次还会再来",
+        "他们不仅耐心解答我的问题还给予了很多实用的建议"
+      ],
+      "advice": "建议进一步收集该维度评论并人工抽检。"
+    },
+    {
+      "rank": 5,
+      "aspect": "系统",
+      "mentions": 1022,
+      "negative_ratio": 0.0235,
+      "pain_score": 0.1629,
+      "top_negative_phrases": [
+        "至于一点点系统优化的问题也就无伤大雅了希望能再接再厉越做做好",
+        "系统还需要适应但总体操作逻辑上没有很大差异过渡自然",
+        "手机用了一天外观系统使用没问题安全下车"
+      ],
+      "advice": "系统体验口碑良好，可强化简洁与隐私卖点。"
+    }
+  ]
+}

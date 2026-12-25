@@ -26,11 +26,13 @@ PYTHONPATH=src python -m jd_aspect_sentiment run
 PYTHONPATH=src python -m jd_aspect_sentiment run --seed 20261013 --n-reviews 5000 --topics 6 --lda-iters 20 --epochs 6
 ```
 
-导入已获准且脱敏的真实评论 CSV（需含 `review_id,rating,content` 列）：
+导入真实京东手机评论 CSV（自动识别 GBK/UTF-8，主动丢弃 `nickname` 身份字段，过滤「此用户未及时填写评价内容」默认模板；支持标准 `review_id,rating,content` 格式或京东原始 `id,score,content,...` 格式）：
 
 ```bash
-PYTHONPATH=src python -m jd_aspect_sentiment run --input-csv path/to/reviews.csv
+PYTHONPATH=src python -m jd_aspect_sentiment run --input-csv "C:/Users/李宇/Downloads/data.csv"
 ```
+
+真实数据含 69,761 条评论（2021-10 至 2024-04，荣耀/华为/红米/小米四品牌）。因真实数据无分句级人工标注，分句极性采用「语义词典 + 整评评分先验」的**弱监督银标准**；评论级评测以真实 `score` 映射为**金标准**（1-2 星负向、3 星中性、4-5 星正向），并针对 97.8% 好评的类别不平衡引入 `class_weight=True` 评论级分类器。两套结果分别保存在 `reports/`（真实数据）与 `reports/synthetic_baseline/`（合成数据对照）。
 
 ## 3. 测试与离线验证
 
@@ -66,14 +68,16 @@ bash scripts/offline_verify.sh
 
 ## 6. 数据与方法边界
 
-默认数据为固定种子生成的**合成脱敏**评论，不含真实个人信息，不爬取真实平台；结论用于方法验证与流程演示，不代表真实京东手机评论总体分布。本实现采用 BERT 架构的轻量化从零训练版本，不使用预训练权重；如需切换 `bert-base-chinese`，需另行联网下载权重并注明来源。
+项目提供两条可复现数据路径：① 默认固定种子**合成脱敏**评论（用于离线回归与 CI，不含真实个人信息）；② 用户提供的**真实京东手机评论 CSV**（仅使用文本、评分与商品型号，丢弃昵称等身份字段）。真实数据分句级标签为弱监督银标准，不冒充人工标注；评论级指标以真实评分金标准为准。本实现采用 BERT 架构的轻量化从零训练版本，不使用预训练权重；如需切换 `bert-base-chinese`，需另行联网下载权重并注明来源。
 
-## 7. GitHub 同步
+## 7. GitHub 与 CI
 
-当前环境访问 github.com 受网络代理限制（CONNECT 502），先完成本地完整交付与版本历史；网络恢复后执行：
+远程仓库：**https://github.com/uuu841/-**（公开）。PR #1 `https://github.com/uuu841/-/pull/1` 已合并，GitHub Actions 多次运行全部 success。
+
+由于本机代理拦截 github.com 的 Git smart HTTP，但 `api.github.com` 可访问，提供 `scripts/push_via_api.py` 通过官方 REST API 完整还原提交历史：
 
 ```bash
-bash scripts/push_to_github.sh https://github.com/<user>/<repo>.git main
+GH_TOKEN=<token> python scripts/push_via_api.py uuu841/- main
 ```
 
-CI 配置见 `.github/workflows/ci.yml`，推送后自动执行测试、端到端复现与指标断言。
+CI 配置见 `.github/workflows/ci.yml`，自动执行测试、离线端到端复现与指标断言。
