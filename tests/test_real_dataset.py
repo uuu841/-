@@ -74,3 +74,22 @@ def test_review_gold_polarity():
     assert review_gold_polarity(3) == "neutral"
     assert review_gold_polarity(4) == "positive"
     assert review_gold_polarity(5) == "positive"
+
+
+def test_pain_points_note_matches_data_source(tmp_path):
+    """真实数据模式不得沿用合成语料的方法说明（防止报告口径失真）。"""
+    from jd_aspect_sentiment.analysis.aspect import save_pain_points_markdown
+
+    recs = [{
+        "rank": 1, "aspect": "屏幕", "mentions": 10, "negative_ratio": 0.2,
+        "pain_score": 0.5, "top_negative_phrases": [], "advice": "建议继续优化。",
+    }]
+    lda_summary = {"topics": [], "uci_coherence": 0.4}
+    for source, expected, forbidden in (
+        ("jd_real_csv:data.csv", "真实京东手机评论脱敏数据集", "合成脱敏"),
+        ("synthetic:seed=1", "合成脱敏京东手机评论语料", "真实京东手机评论脱敏数据集"),
+    ):
+        p = tmp_path / f"pain_{source.split(':')[0]}.md"
+        save_pain_points_markdown(recs, lda_summary, p, data_source=source)
+        text = p.read_text(encoding="utf-8")
+        assert expected in text and forbidden not in text

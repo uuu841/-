@@ -42,10 +42,11 @@
 ### Git 提交历史
 
 ```
-本地最新 6 次提交：b6fa208（证据文档与 API 推送工具）← 49fc3ff ← d38a3c7 ← fe139f4 ← 0b662b6 ← ba3e99a
-GitHub main 通过 REST API 还原了完整 5 次提交，并合并 PR #1（merge commit c635d74）；
-GitHub 侧提交 SHA 与本地不同（API 重建对象），但提交信息、时间、文件树完全一致。
-PR: https://github.com/uuu841/-/pull/1 ｜ Actions: https://github.com/uuu841/-/actions/runs/51727987599
+本地最新提交（2026-12-25）：e8dee6e 按模板生成实训报告 docx → cd81507 真实数据证据看板
+  → ba8b9da 接入真实京东评论数据 → 78f4ac6 本人 P1 关键改动 → ca326b2 → b6fa208 → 49fc3ff → ...
+GitHub main 共 11 次提交（head 3158f31），经 REST API 同步；GitHub 侧 SHA 与本地不同
+（API 重建对象），但提交信息、时间与文件树一致；PR #1 已合并（c635d74），7 次 Actions 全部 success。
+PR: https://github.com/uuu841/-/pull/1 ｜ Actions: https://github.com/uuu841/-/actions
 ```
 
 ## 3. 待办事项（按优先级）
@@ -53,7 +54,7 @@ PR: https://github.com/uuu841/-/pull/1 ｜ Actions: https://github.com/uuu841/-/
 1. **学生本人关键改动（已完成）**：P1 可学习注意力温度，本人提交 `78f4ac6`（GitHub `f50f1b6`），梯度检查 `L0_log_temp` 相对误差 0.0；差异与测试见 `evidence/关键改动_diff.txt`、`evidence/关键改动_pytest.txt`。
 2. **GitHub 推送与 PR CI**：已完成，无需再推；如需网页原图，打开 `https://github.com/uuu841/-/pull/1` 与 Actions 页面截屏（已有 API 数据看板 `evidence/PR与CI真实证据看板.png`）。完成后撤销临时 PAT。
 3. **真实界面截图**：AI 交互界面截图、里程碑树/测试输出/PR CI 网页原图；不伪造。
-4. **按模板生成终稿 .docx**：将 `reports/实训报告初稿.md` 套入 `C:\Users\李宇\Downloads\实训报告模板.doc`（封面填姓名学号、附任务书首页、嵌入 E1–E6 截图、宋体小四 1.5 倍、A4 2cm、目录与正文一致）。
+4. **终稿 .docx（已生成，仅差封面填写）**：`reports/实训报告.docx` 已按模板排版（宋体小四 12pt、1.5 倍行距、A4、页边距 2cm、正文 6078 汉字、内嵌 3 张证据图、目录一致）。封面「学生姓名」「学号」仍为 `【待填】`，需学生本人填写；如需补充任务书首页与新增截图，可在 Word 中直接插入。
 5. **答辩预演**：使用 `python -m jd_aspect_sentiment run --seed <新种子> --n-reviews 5000` 现场改条件→预测→复测；重点准备 `evidence/AI交互与决策摘录.md` 中记录的梯度检查纠错案例。
 
 ## 4. 重要经验与坑（避免重复踩）

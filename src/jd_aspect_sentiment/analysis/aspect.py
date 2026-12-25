@@ -86,7 +86,9 @@ def build_recommendations(agg: dict, top_n: int = 5) -> list[dict]:
     return recs
 
 
-def save_pain_points_markdown(recs: list[dict], lda_summary: dict, path) -> None:
+def save_pain_points_markdown(
+    recs: list[dict], lda_summary: dict, path, data_source: str = "synthetic"
+) -> None:
     lines = [
         "# 京东手机评论细粒度情感分析与产品优化建议",
         "",
@@ -114,12 +116,22 @@ def save_pain_points_markdown(recs: list[dict], lda_summary: dict, path) -> None
             f"- 建议：{r['advice']}",
             "",
         ]
-    lines += [
-        "## 3. 数据与方法说明",
-        "",
-        "本报告数据为固定随机种子生成的合成脱敏京东手机评论语料，不含真实个人信息与真实平台爬取内容；",
-        "结论用于方法验证与流程演示，不代表真实市场总体分布。",
-        "",
-    ]
+    lines += ["## 3. 数据与方法说明", ""]
+    if data_source.startswith("jd_real_csv"):
+        lines += [
+            "本报告数据为用户提供的**真实京东手机评论脱敏数据集**（GBK/GB18030 编码，",
+            "覆盖华为/荣耀/红米/小米四个品牌，2021-10 至 2024-04）。导入时主动丢弃 `nickname`",
+            "身份字段、过滤「此用户未及时填写评价内容」等平台默认模板，不含个人敏感信息；",
+            "评论级金标准由真实 `score` 映射（1-2 负向 / 3 中性 / 4-5 正向），",
+            "分句级极性为「情感词典 + 整评评分先验」生成的弱监督**银标准**，",
+            "因此分句级指标用于方法验证，真实类别不平衡下的结论以评论级类别加权评测为准。",
+            "",
+        ]
+    else:
+        lines += [
+            "本报告数据为固定随机种子生成的合成脱敏京东手机评论语料，不含真实个人信息与真实平台爬取内容；",
+            "结论用于方法验证与流程演示，不代表真实市场总体分布。",
+            "",
+        ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")

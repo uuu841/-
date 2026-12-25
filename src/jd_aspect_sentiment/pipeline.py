@@ -161,7 +161,7 @@ def run(cfg: Config) -> dict:
     topic_dist = topic_sentiment(clauses, lda, review_texts)
     recs = build_recommendations(agg, cfg.top_pain)
     _write_distribution_csv(agg, rep / "aspect_distribution.csv")
-    save_pain_points_markdown(recs, lda_summary, rep / "pain_points.md")
+    save_pain_points_markdown(recs, lda_summary, rep / "pain_points.md", data_source=source)
     save_json({"by_topic": topic_dist, "recommendations": recs}, rep / "aspect_analysis.json")
     timings["aggregate_sec"] = round(time.perf_counter() - ts, 3)
 
